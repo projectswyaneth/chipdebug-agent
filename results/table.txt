@@ -1,0 +1,14 @@
+design               single_by all_bytes back_to_b start_sto bit_timin reset_mid bad_stop_ busy_flag rx_extern rx_tolera
+good                      pass      pass      pass      pass      pass      pass      pass      pass      pass      pass
+bug01_wrong_baud          FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      pass      FAIL      pass      pass
+bug02_no_reset            pass      pass      pass      pass      pass      FAIL      pass      pass      pass      pass
+bug03_msb_first           FAIL      FAIL      FAIL      FAIL      FAIL      pass      pass      pass      pass      pass
+bug04_bad_stop            FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      pass      pass      pass      pass
+bug05_short_byte          FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      pass      FAIL      pass      pass
+bug06_edge_sample         FAIL      FAIL      FAIL      pass      pass      FAIL      FAIL      pass      FAIL      FAIL
+bug07_busy_stuck          pass      FAIL      FAIL      FAIL      pass      FAIL      pass      FAIL      pass      pass
+bug08_wrong_state         pass      FAIL      FAIL      FAIL      pass      pass      pass      FAIL      pass      pass
+bug09_wrong_shift         FAIL      FAIL      FAIL      pass      pass      pass      pass      pass      FAIL      FAIL
+bug10_no_start            FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      pass      FAIL      pass      pass
+bug11_blocking            FAIL      FAIL      FAIL      FAIL      FAIL      FAIL      pass      FAIL      pass      pass
+bug12_long_valid          FAIL      FAIL      FAIL      pass      pass      FAIL      pass      pass      FAIL      FAIL

@@ -1,0 +1,146 @@
+{
+ "design": "D04",
+ "clks_per_bit": 16,
+ "failing_tests": [
+  {
+   "test": "test_single_byte",
+   "error": "sent 0x55, received nothing",
+   "time_ns": 1975
+  },
+  {
+   "test": "test_all_bytes",
+   "error": "sent 0x00, received nothing",
+   "time_ns": 1975
+  },
+  {
+   "test": "test_back_to_back",
+   "error": "sent 0x44, received 0x82",
+   "time_ns": 54980
+  },
+  {
+   "test": "test_start_stop_bits",
+   "error": "stop bit is 0, expected 1 (byte 0x01)",
+   "time_ns": 1745
+  },
+  {
+   "test": "test_bit_timing",
+   "error": "bit 0 lasts 17 clocks, expected 16",
+   "time_ns": 2135
+  },
+  {
+   "test": "test_reset_mid_frame",
+   "error": "after reset sent 0x3C, received nothing",
+   "time_ns": 4025
+  },
+  {
+   "test": "test_busy_flag",
+   "error": "tx_busy high for 170 clocks, expected 160",
+   "time_ns": 2135
+  }
+ ],
+ "passing_tests": [
+  "test_bad_stop_bit",
+  "test_rx_external",
+  "test_rx_tolerance"
+ ],
+ "observations": [
+  "TX line: data bits are correct in all frames",
+  "TX line: stop bit is 1 in only 18% of frames",
+  "TX line: a bit lasts 17 clocks, expected 16",
+  "tx_busy is high for 10.6 bit times, expected 10",
+  "Receiver alone (perfect outside frames): works",
+  "Loopback: rx_error pulses 1.0 times per frame"
+ ],
+ "lint": [],
+ "first_failure": {
+  "test": "test_start_stop_bits",
+  "time_ns": 1745,
+  "error": "stop bit is 0, expected 1 (byte 0x01)"
+ },
+ "signals_before_first_failure": [
+  "t=785 tx=0 busy=1 rx_line=0 TX[DATA bit=3 baud=5 shift=0x00] RX[DATA bit=3 baud=13 shift=0x20] valid=0 err=0",
+  "t=865 tx=0 busy=1 rx_line=0 TX[DATA bit=3 baud=13 shift=0x00] RX[DATA bit=4 baud=5 shift=0x10] valid=0 err=0",
+  "t=945 tx=0 busy=1 rx_line=0 TX[DATA bit=4 baud=4 shift=0x00] RX[DATA bit=4 baud=13 shift=0x10] valid=0 err=0",
+  "t=1025 tx=0 busy=1 rx_line=0 TX[DATA bit=4 baud=12 shift=0x00] RX[DATA bit=5 baud=5 shift=0x08] valid=0 err=0",
+  "t=1105 tx=0 busy=1 rx_line=0 TX[DATA bit=5 baud=3 shift=0x00] RX[DATA bit=5 baud=13 shift=0x08] valid=0 err=0",
+  "t=1185 tx=0 busy=1 rx_line=0 TX[DATA bit=5 baud=11 shift=0x00] RX[DATA bit=6 baud=5 shift=0x04] valid=0 err=0",
+  "t=1265 tx=0 busy=1 rx_line=0 TX[DATA bit=6 baud=2 shift=0x00] RX[DATA bit=6 baud=13 shift=0x04] valid=0 err=0",
+  "t=1345 tx=0 busy=1 rx_line=0 TX[DATA bit=6 baud=10 shift=0x00] RX[DATA bit=7 baud=5 shift=0x02] valid=0 err=0",
+  "t=1425 tx=0 busy=1 rx_line=0 TX[DATA bit=7 baud=1 shift=0x00] RX[DATA bit=7 baud=13 shift=0x02] valid=0 err=0",
+  "t=1505 tx=0 busy=1 rx_line=0 TX[DATA bit=7 baud=9 shift=0x00] RX[STOP bit=7 baud=5 shift=0x01] valid=0 err=0",
+  "t=1585 tx=0 busy=1 rx_line=0 TX[STOP bit=7 baud=0 shift=0x00] RX[STOP bit=7 baud=13 shift=0x01] valid=0 err=0",
+  "t=1665 tx=1 busy=1 rx_line=1 TX[STOP bit=7 baud=8 shift=0x00] RX[IDLE bit=0 baud=0 shift=0x01] valid=0 err=0",
+  "t=1745 tx=1 busy=1 rx_line=1 TX[STOP bit=7 baud=16 shift=0x00] RX[IDLE bit=0 baud=0 shift=0x01] valid=0 err=0"
+ ],
+ "features": {
+  "fail_single_byte": 1.0,
+  "fail_all_bytes": 1.0,
+  "fail_back_to_back": 1.0,
+  "fail_start_stop_bits": 1.0,
+  "fail_bit_timing": 1.0,
+  "fail_reset_mid_frame": 1.0,
+  "fail_bad_stop_bit": 0.0,
+  "fail_busy_flag": 1.0,
+  "fail_rx_external": 0.0,
+  "fail_rx_tolerance": 0.0,
+  "tx_frames": 1.0,
+  "tx_start_low": 1.0,
+  "tx_stop_high": 0.1818,
+  "tx_data_ok": 1.0,
+  "tx_data_reversed": 0.0,
+  "tx_first7_ok": 1.0,
+  "tx_bit0_wrong": 0.0,
+  "tx_bit1_wrong": 0.0,
+  "tx_bit2_wrong": 0.0,
+  "tx_bit3_wrong": 0.0,
+  "tx_bit4_wrong": 0.0,
+  "tx_bit5_wrong": 0.0,
+  "tx_bit6_wrong": 0.0,
+  "tx_bit7_wrong": 0.0,
+  "tx_bit_edges": 9.0,
+  "tx_width_diff": 1.0,
+  "tx_first_width_diff": 0.0625,
+  "busy_bits_diff": 0.625,
+  "done_pulses": 1.0,
+  "ext_bytes_per_frame": 1.0,
+  "ext_errors_per_frame": 0.0,
+  "ext_ok": 1.0,
+  "ext_reversed": 0.0,
+  "ext_shifted_left": 0.0,
+  "ext_bits_wrong": 0.0,
+  "tol_bytes_per_frame": 1.0,
+  "tol_errors_per_frame": 0.0,
+  "tol_ok": 1.0,
+  "tol_reversed": 0.0,
+  "tol_shifted_left": 0.0,
+  "tol_bits_wrong": 0.0,
+  "loop_bytes_per_frame": 0.0,
+  "loop_errors_per_frame": 1.0,
+  "loop_ok": 0.0,
+  "loop_reversed": 0.0,
+  "loop_shifted_left": 0.0,
+  "loop_bits_wrong": 0.0,
+  "rx_valid_width": 0.0,
+  "rx_start_to_data": 0.5,
+  "rx_bit_width_diff": 0.0,
+  "tx_data_state_bits": 8.5,
+  "rx_data_state_bits": 8.0,
+  "tx_after_stop": 0.0,
+  "rx_after_stop": 0.0,
+  "tx_state_in_reset": 0.0,
+  "rx_state_in_reset": 0.0,
+  "busy_high_at_end": 0.0,
+  "assert_reset_idle": 0.0,
+  "assert_busy_after_start": 0.0,
+  "assert_line_idle_high": 0.0,
+  "assert_valid_one_clock": 0.0,
+  "assert_valid_and_error": 0.0,
+  "lint_blocking": 0.0,
+  "lint_other": 0.0,
+  "tx_leaves_stop_wrong": 0.0,
+  "rx_leaves_stop_wrong": 0.0,
+  "any_leaves_stop_wrong": 0.0,
+  "any_state_in_reset": 0.0,
+  "lint_blocking_any": 0.0
+ }
+}

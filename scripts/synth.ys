@@ -1,0 +1,9 @@
+# Turns the Verilog into logic gates (synthesis) and prints how many are used.
+# Run:  make synth
+read_verilog rtl/uart_tx.v rtl/uart_rx.v rtl/uart_top.v
+hierarchy -check -top uart_top
+synth -top uart_top -flatten
+check -assert
+abc -g AND,OR,XOR,MUX
+opt_clean
+stat

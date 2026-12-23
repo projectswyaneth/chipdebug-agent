@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChipDebug results viewer</title>
+<meta name="claude:search" content="An interactive results viewer for a chip-debugging project. Pick one of 12 broken UART designs and compare its simulated wave with the correct one, see which tests failed, what the machine learning models answered, and the changed Verilog line. Deep teal scope screen on top, white detail sections below. Also known as a waveform viewer or debug dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f21);--ink:light-dark(#10282a,#e9f2f0);--soft:light-dark(#4c6467,#a5bcbc);--line:light-dark(#cfdcdb,#2b4648);--panel:light-dark(#eaf3f1,#143033);--bad:light-dark(#c23a1c,#ff9379);--ok:light-dark(#0d6f73,#7fd6d2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05;margin:0 0 8px;font-weight:700}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 14px}h3{font-size:17px;margin:0 0 8px}
+p{max-width:68ch;margin:0 0 12px}code,.mono{font-family:"JetBrains Mono",Consolas,monospace;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid #ffb35c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.scope{background:#0b474c;color:#f2fbf9}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.pick button{min-height:44px;padding:6px 14px;border:1px solid #5f9395;border-radius:6px;background:none}
+.pick button[aria-pressed=true]{background:#ff8a6b;border-color:#ff8a6b;color:#2a0d05;font-weight:600}
+.screen{background:#07363a;border-radius:10px;padding:14px 14px 8px}
+.screen svg{display:block;width:100%;height:330px;touch-action:pan-y}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
+.ctl button{min-height:44px;min-width:92px;border:0;border-radius:6px;background:#f2fbf9;color:#0b474c;font-weight:600}
+.ctl input{flex:1 1 200px;height:44px;accent-color:#ff8a6b}
+#say{min-height:3.2em;margin:8px 0 4px}
+.scope .hint{color:#c4dedd}
+</style>
+<section class="band scope"><div class="in">
+<h1>What went wrong inside the chip?</h1>
+<p class="hint">Pick a broken chip. White is the correct chip, orange is the broken one. Both get the same job: send 0x53, send 0x0F, then start 0xA5 and press reset in the middle.</p>
+<div class="pick" id="pick" role="group" aria-label="Broken chips"></div>
+<div class="screen"><svg id="wave" role="img" aria-label="Wave of the correct chip and the broken chip"></svg>
+<div class="ctl"><button id="play" type="button">Play</button><input id="time" type="range" min="0" max="699" value="699" aria-label="Time"></div>
+<p id="say" aria-live="off"></p></div>
+</div></section>
+
+<style>
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px}
+@media(max-width:760px){.case{grid-template-columns:minmax(0,1fr)}}
+.verdict{background:var(--panel);border-radius:10px;padding:18px 20px;margin-bottom:28px}
+.verdict b{font-size:20px;line-height:1.3;display:block}.verdict p{margin:6px 0 0}
+.t{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 10px;padding:7px 0;border-top:1px solid var(--line)}
+.t span:first-child{font-weight:600}.no{color:var(--bad)}.yes{color:var(--ok)}.t small{grid-column:2;color:var(--soft);font-size:14px}
+.bar{margin:10px 0}.bar i{display:block;height:12px;background:var(--ok);border-radius:3px;min-width:2px;margin-top:4px}
+.bar div{display:flex;justify-content:space-between;gap:12px}
+ul{margin:0;padding-left:20px}li{margin:5px 0}
+.diff{background:var(--panel);border-radius:8px;padding:12px 14px;font-size:14px;margin:0 0 10px;overflow-x:auto}
+.diff pre{margin:0;font-family:"JetBrains Mono",Consolas,monospace}
+</style>
+<section class="band"><div class="in">
+<div class="verdict" id="verdict"></div>
+<div class="case">
+<div><h2>1. The tests</h2><div id="tests"></div></div>
+<div><h2>2. The measured facts</h2><ul id="facts"></ul>
+<h2 style="margin-top:32px">3. What the ML models think</h2><div id="ml"></div>
+<h2 style="margin-top:32px">4. The real mistake in Verilog</h2><p>The ML + RAG answer above did not use this part. It is here so that you can check the answer.</p><div id="diff"></div></div>
+</div></div></section>
+
+<style>
+.how{background:#ffd9c9;color:#35140a}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;list-style:none;padding:0;margin:0}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);gap:14px}}
+.steps li{margin:0;border-top:3px solid #35140a;padding-top:10px}
+</style>
+<section class="band how"><div class="in"><h2>How the project works</h2>
+<p>A doctor looks at symptoms and says what the illness is. This project does the same for a chip.</p>
+<ol class="steps">
+<li><h3>Verilog chip</h3>A UART: it sends one byte on one wire, bit by bit. There is 1 good chip and 12 broken ones.</li>
+<li><h3>Tests</h3>Python runs 10 tests on each chip. Failed tests are the symptoms.</li>
+<li><h3>Facts</h3>A program measures the waves, for example “a bit lasts 17 clocks, expected 16”.</li>
+<li><h3>AI</h3>Three ML models vote on the bug. RAG finds the right note. The LLM agent uses all of this to explain the bug.</li>
+<li><h3>Score</h3>The answer is compared with the real bug, so we know how often the AI is right.</li>
+</ol></div></section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px;margin-bottom:32px}
+.nums strong{display:block;font-size:44px;line-height:1.1;color:var(--ok)}
+.m{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 48px;gap:12px;align-items:center;padding:5px 0}
+.m i{display:block;height:16px;border-radius:3px;background:var(--line)}.m.top i{background:var(--ok)}.m.top span{font-weight:600}
+@media(max-width:500px){.m{grid-template-columns:minmax(0,130px) minmax(0,1fr) 44px}}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px 8px 9px 0;border-top:1px solid var(--line);vertical-align:top}
+</style>
+<section class="band"><div class="in"><h2>How good is it?</h2><div class="nums" id="nums"></div>
+<div class="case"><div><h3>10 ML models compared</h3><p>Macro-F1 score on bug versions the model never saw. The best 3 are used together.</p><div id="models"></div></div>
+<div><h3>The 12 bugs</h3><table><thead><tr><th>Method</th><th>Right bug</th><th>Right file</th></tr></thead><tbody id="modes"></tbody></table></div></div>
+</div></section>
+<script>
+{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nice=s=>s.replace(/_/g,' '),hex=v=>'0x'+v.toString(16).toUpperCase().padStart(2,'0');
+const TX=['resting','sending the start bit','sending the data bits','sending the stop bit'];
+let cur=0,timer=0;
+const at=(a,t)=>{let v=a[0][1];for(const [i,x] of a){if(i>t)break;v=x}return v};
+const got=(w,t)=>w.got.filter(g=>g[0]<=t).map(g=>hex(g[1])).join(', ')||'nothing yet';
+function draw(){
+  const s=$('wave'),W=s.clientWidth,H=330,b=D.bugs[cur],T=+$('time').value,N=700,L=W<560?0:104,R=W-6;
+  const x=t=>L+(R-L)*t/N;
+  const line=(a,y,h,c,w)=>{let p=`M${x(0)} ${y+h*(1-a[0][1])}`;for(const [i,v] of a.slice(1))p+=`H${x(i).toFixed(1)}V${y+h*(1-v)}`;return `<path d="${p}H${x(N)}" fill="none" stroke="${c}" stroke-width="${w}"/>`};
+  const rows=[['Serial wire',D.good.tx,'#f2fbf9',26,40],['',b.wave.tx,'#ff8a6b',82,40],['tx_busy',D.good.busy,'#f2fbf9',152,20],['',b.wave.busy,'#ff8a6b',182,20],['Byte arrived',D.good.valid,'#f2fbf9',232,20],['',b.wave.valid,'#ff8a6b',262,20]];
+  let g=`<rect x="${x(490)}" y="16" width="${Math.max(3,x(494)-x(490))}" height="282" fill="#ffd36b" opacity=".75"/><text x="${x(490)}" y="314" fill="#ffd36b" font-size="13" text-anchor="start">reset</text>`;
+  for(const [t,n] of [[12,'send 0x53'],[202,'send 0x0F'],[402,'send 0xA5']])g+=`<line x1="${x(t)}" x2="${x(t)}" y1="16" y2="298" stroke="#5f9395" stroke-dasharray="3 4"/><text x="${x(t)}" y="${W<560?326:12}" fill="#c4dedd" font-size="13">${W<560?n.slice(5):n}</text>`;
+  for(const [n,a,c,y,h] of rows){g+=line(a,y,h,c,2);if(n)g+=L?`<text x="0" y="${y+h/2+5}" fill="#f2fbf9" font-size="14">${n}</text>`:`<text x="2" y="${y-5}" fill="#c4dedd" font-size="13">${n}</text>`}
+  if(T<699)g+=`<rect x="${x(T)}" y="14" width="${R-x(T)+6}" height="288" fill="#07363a" opacity=".72"/><line x1="${x(T)}" x2="${x(T)}" y1="14" y2="302" stroke="#ffd36b" stroke-width="2"/>`;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=g;
+  const e=b.wave.err.filter(q=>q[1]&&q[0]<=T).length;
+  $('say').textContent=`Clock ${T}. Broken chip is ${TX[at(b.wave.txs,T)]}. Bytes received: correct chip ${got(D.good,T)}. Broken chip ${b.wave.got.filter(q=>q[0]<=T).length>12?'more than 12 bytes':got(b.wave,T)}${e?`, with ${e} error signal${e>1?'s':''}`:''}.`;
+}
+function show(i){
+  cur=i;const b=D.bugs[i],ok=b.said===b.label;
+  document.querySelectorAll('#pick button').forEach((q,k)=>q.setAttribute('aria-pressed',k===i));
+  $('verdict').innerHTML=`<span class="${ok?'yes':'no'}" style="font-weight:600">${ok?'The AI was right':'The AI was wrong'}</span><b>AI answer (ML + RAG): ${esc(b.answer)}</b><p>Look in <code>${esc(b.said_module)}</code>. ${esc(b.next.replace(/\?$/,''))}${b.next.endsWith('?')?'?':'.'}</p>${ok?'':`<p>Real bug: ${esc(b.cause)}.</p>`}`;
+  $('tests').innerHTML=b.tests.map(t=>`<div class="t"><span class="${t.ok?'yes':'no'}">${t.ok?'Pass':'Fail'}</span><span>${esc(t.name)}</span>${t.ok?'':`<small>${esc(t.msg)}</small>`}</div>`).join('');
+  $('facts').innerHTML=b.facts.map(f=>`<li>${esc(f)}</li>`).join('');
+  $('ml').innerHTML=b.top3.map(p=>`<div class="bar"><div><span>${esc(nice(p.class))}</span><span>${(100*p.p).toFixed(p.p<.01?1:0)}%</span></div><i style="width:${100*p.p}%"></i></div>`).join('')+`<p>${Object.entries(b.models).map(([m,c])=>`${esc(m)} says “${esc(nice(c))}”`).join('. ')}. The first note RAG found: “${esc(nice(b.note))}”.</p>`;
+  $('diff').innerHTML=b.diff.slice(0,3).map(d=>`<div class="diff"><pre>${esc(d.file)}, line ${d.line}\n${d.good.map(l=>`<span class="yes">good   ${esc(l)}</span>`).join('\n')}${d.good.length?'\n':''}${d.bad.length?d.bad.map(l=>`<span class="no">broken ${esc(l)}</span>`).join('\n'):'<span class="no">broken (this line is missing)</span>'}</pre></div>`).join('')+(b.diff.length>3?`<p>And ${b.diff.length-3} more places like this.</p>`:'');
+  draw();
+}
+$('pick').innerHTML=D.bugs.map((b,i)=>`<button type="button" id="b${i}">${esc(nice(b.label))}</button>`).join('');
+D.bugs.forEach((b,i)=>$('b'+i).onclick=()=>show(i));
+const stop=()=>{clearInterval(timer);timer=0;$('play').textContent='Play'};
+$('time').oninput=()=>{stop();draw()};
+$('play').onclick=()=>{if(timer)return stop();if(+$('time').value>=699)$('time').value=0;$('play').textContent='Pause';timer=setInterval(()=>{$('time').value=+$('time').value+3;draw();if(+$('time').value>=699)stop()},50)};
+const M=D.modes.ml_rag;
+$('nums').innerHTML=[[`${D.bugs.length} of ${D.bugs.length}`,'broken chips caught by the tests'],[`${M.top1} of ${M.n}`,'bugs named correctly by ML + RAG'],[`${Math.round(100*D.ml.ens)}%`,'right on bug versions the models never saw']].map(([a,b])=>`<div><strong>${a}</strong>${b}</div>`).join('');
+$('models').innerHTML=D.ml.rows.map(r=>`<div class="m ${D.ml.best.includes(r.model)?'top':''}"><span>${esc(r.model)}</span><i style="width:${100*r.macro_f1}%"></i><span>${r.macro_f1.toFixed(2)}</span></div>`).join('');
+const names={ml_rag:'ML + RAG',llm:'LLM only',llm_rag:'LLM + RAG',agent:'Full AI agent'};
+$('modes').innerHTML=Object.entries(D.modes).map(([k,m])=>`<tr><td>${names[k]}${m&&m.llm?` (${esc(m.llm)})`:''}</td>${m?`<td>${m.top1} of ${m.n}</td><td>${m.module} of ${m.n}</td>`:'<td colspan="2">Not run yet. Needs Ollama on your laptop.</td>'}</tr>`).join('');
+const ro=new ResizeObserver(draw);ro.observe($('wave'));
+show(2);
+}
+</script></body></html>

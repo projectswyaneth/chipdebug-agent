@@ -1,0 +1,10 @@
+cocotb>=2.0
+numpy
+pandas
+scikit-learn>=1.5
+xgboost-cpu
+lightgbm
+chromadb
+joblib
+matplotlib
+pytest

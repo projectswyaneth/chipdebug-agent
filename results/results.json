@@ -1,0 +1,1302 @@
+[
+ {
+  "design": "good",
+  "test": "test_single_byte",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/good/test_single_byte.log",
+  "vcd": null
+ },
+ {
+  "design": "good",
+  "test": "test_all_bytes",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 496675.0,
+  "log": "results/runs/good/test_all_bytes.log",
+  "vcd": null
+ },
+ {
+  "design": "good",
+  "test": "test_back_to_back",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 51880.0,
+  "log": "results/runs/good/test_back_to_back.log",
+  "vcd": null
+ },
+ {
+  "design": "good",
+  "test": "test_start_stop_bits",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 16200.0,
+  "log": "results/runs/good/test_start_stop_bits.log",
+  "vcd": null
+ },
+ {
+  "design": "good",
+  "test": "test_bit_timing",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/good/test_bit_timing.log",
+  "vcd": null
+ },
+ {
+  "design": "good",
+  "test": "test_reset_mid_frame",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 13445.0,
+  "log": "results/runs/good/test_reset_mid_frame.log",
+  "vcd": null
+ },
+ {
+  "design": "good",
+  "test": "test_bad_stop_bit",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/good/test_bad_stop_bit.log",
+  "vcd": null
+ },
+ {
+  "design": "good",
+  "test": "test_busy_flag",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/good/test_busy_flag.log",
+  "vcd": null
+ },
+ {
+  "design": "good",
+  "test": "test_rx_external",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/good/test_rx_external.log",
+  "vcd": null
+ },
+ {
+  "design": "good",
+  "test": "test_rx_tolerance",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/good/test_rx_tolerance.log",
+  "vcd": null
+ },
+ {
+  "design": "bug01_wrong_baud",
+  "test": "test_single_byte",
+  "passed": false,
+  "message": "sent 0x55, received nothing",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/bug01_wrong_baud/test_single_byte.log",
+  "vcd": "results/runs/bug01_wrong_baud/test_single_byte.vcd"
+ },
+ {
+  "design": "bug01_wrong_baud",
+  "test": "test_all_bytes",
+  "passed": false,
+  "message": "sent 0x00, received nothing",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 23315.0,
+  "log": "results/runs/bug01_wrong_baud/test_all_bytes.log",
+  "vcd": "results/runs/bug01_wrong_baud/test_all_bytes.vcd"
+ },
+ {
+  "design": "bug01_wrong_baud",
+  "test": "test_back_to_back",
+  "passed": false,
+  "message": "sent 0x44, received 0x82",
+  "fail_time_ns": 54980,
+  "sim_time_ns": 54980.0,
+  "log": "results/runs/bug01_wrong_baud/test_back_to_back.log",
+  "vcd": "results/runs/bug01_wrong_baud/test_back_to_back.vcd"
+ },
+ {
+  "design": "bug01_wrong_baud",
+  "test": "test_start_stop_bits",
+  "passed": false,
+  "message": "stop bit is 0, expected 1 (byte 0x01)",
+  "fail_time_ns": 1745,
+  "sim_time_ns": 16200.0,
+  "log": "results/runs/bug01_wrong_baud/test_start_stop_bits.log",
+  "vcd": "results/runs/bug01_wrong_baud/test_start_stop_bits.vcd"
+ },
+ {
+  "design": "bug01_wrong_baud",
+  "test": "test_bit_timing",
+  "passed": false,
+  "message": "bit 0 lasts 17 clocks, expected 16",
+  "fail_time_ns": 2135,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug01_wrong_baud/test_bit_timing.log",
+  "vcd": "results/runs/bug01_wrong_baud/test_bit_timing.vcd"
+ },
+ {
+  "design": "bug01_wrong_baud",
+  "test": "test_reset_mid_frame",
+  "passed": false,
+  "message": "after reset sent 0x3C, received nothing",
+  "fail_time_ns": 4025,
+  "sim_time_ns": 13445.0,
+  "log": "results/runs/bug01_wrong_baud/test_reset_mid_frame.log",
+  "vcd": "results/runs/bug01_wrong_baud/test_reset_mid_frame.vcd"
+ },
+ {
+  "design": "bug01_wrong_baud",
+  "test": "test_bad_stop_bit",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/bug01_wrong_baud/test_bad_stop_bit.log",
+  "vcd": null
+ },
+ {
+  "design": "bug01_wrong_baud",
+  "test": "test_busy_flag",
+  "passed": false,
+  "message": "tx_busy high for 170 clocks, expected 160",
+  "fail_time_ns": 2135,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug01_wrong_baud/test_busy_flag.log",
+  "vcd": "results/runs/bug01_wrong_baud/test_busy_flag.vcd"
+ },
+ {
+  "design": "bug01_wrong_baud",
+  "test": "test_rx_external",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/bug01_wrong_baud/test_rx_external.log",
+  "vcd": null
+ },
+ {
+  "design": "bug01_wrong_baud",
+  "test": "test_rx_tolerance",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/bug01_wrong_baud/test_rx_tolerance.log",
+  "vcd": null
+ },
+ {
+  "design": "bug02_no_reset",
+  "test": "test_single_byte",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/bug02_no_reset/test_single_byte.log",
+  "vcd": null
+ },
+ {
+  "design": "bug02_no_reset",
+  "test": "test_all_bytes",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 496675.0,
+  "log": "results/runs/bug02_no_reset/test_all_bytes.log",
+  "vcd": null
+ },
+ {
+  "design": "bug02_no_reset",
+  "test": "test_back_to_back",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 51880.0,
+  "log": "results/runs/bug02_no_reset/test_back_to_back.log",
+  "vcd": null
+ },
+ {
+  "design": "bug02_no_reset",
+  "test": "test_start_stop_bits",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 16200.0,
+  "log": "results/runs/bug02_no_reset/test_start_stop_bits.log",
+  "vcd": null
+ },
+ {
+  "design": "bug02_no_reset",
+  "test": "test_bit_timing",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug02_no_reset/test_bit_timing.log",
+  "vcd": null
+ },
+ {
+  "design": "bug02_no_reset",
+  "test": "test_reset_mid_frame",
+  "passed": false,
+  "message": "tx line went low for 128 clocks after reset (cut at bit 2)",
+  "fail_time_ns": 2085,
+  "sim_time_ns": 13445.0,
+  "log": "results/runs/bug02_no_reset/test_reset_mid_frame.log",
+  "vcd": "results/runs/bug02_no_reset/test_reset_mid_frame.vcd"
+ },
+ {
+  "design": "bug02_no_reset",
+  "test": "test_bad_stop_bit",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/bug02_no_reset/test_bad_stop_bit.log",
+  "vcd": null
+ },
+ {
+  "design": "bug02_no_reset",
+  "test": "test_busy_flag",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug02_no_reset/test_busy_flag.log",
+  "vcd": null
+ },
+ {
+  "design": "bug02_no_reset",
+  "test": "test_rx_external",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/bug02_no_reset/test_rx_external.log",
+  "vcd": null
+ },
+ {
+  "design": "bug02_no_reset",
+  "test": "test_rx_tolerance",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/bug02_no_reset/test_rx_tolerance.log",
+  "vcd": null
+ },
+ {
+  "design": "bug03_msb_first",
+  "test": "test_single_byte",
+  "passed": false,
+  "message": "sent 0x55, received 0xAA",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/bug03_msb_first/test_single_byte.log",
+  "vcd": "results/runs/bug03_msb_first/test_single_byte.vcd"
+ },
+ {
+  "design": "bug03_msb_first",
+  "test": "test_all_bytes",
+  "passed": false,
+  "message": "sent 0x01, received 0x80",
+  "fail_time_ns": 3915,
+  "sim_time_ns": 25255.0,
+  "log": "results/runs/bug03_msb_first/test_all_bytes.log",
+  "vcd": "results/runs/bug03_msb_first/test_all_bytes.vcd"
+ },
+ {
+  "design": "bug03_msb_first",
+  "test": "test_back_to_back",
+  "passed": false,
+  "message": "sent 0x44, received 0x22",
+  "fail_time_ns": 51880,
+  "sim_time_ns": 51880.0,
+  "log": "results/runs/bug03_msb_first/test_back_to_back.log",
+  "vcd": "results/runs/bug03_msb_first/test_back_to_back.vcd"
+ },
+ {
+  "design": "bug03_msb_first",
+  "test": "test_start_stop_bits",
+  "passed": false,
+  "message": "line carries 0x80, expected 0x01",
+  "fail_time_ns": 1745,
+  "sim_time_ns": 16200.0,
+  "log": "results/runs/bug03_msb_first/test_start_stop_bits.log",
+  "vcd": "results/runs/bug03_msb_first/test_start_stop_bits.vcd"
+ },
+ {
+  "design": "bug03_msb_first",
+  "test": "test_bit_timing",
+  "passed": false,
+  "message": "saw 7 bit edges, expected 9",
+  "fail_time_ns": 2135,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug03_msb_first/test_bit_timing.log",
+  "vcd": "results/runs/bug03_msb_first/test_bit_timing.vcd"
+ },
+ {
+  "design": "bug03_msb_first",
+  "test": "test_reset_mid_frame",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 13445.0,
+  "log": "results/runs/bug03_msb_first/test_reset_mid_frame.log",
+  "vcd": null
+ },
+ {
+  "design": "bug03_msb_first",
+  "test": "test_bad_stop_bit",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/bug03_msb_first/test_bad_stop_bit.log",
+  "vcd": null
+ },
+ {
+  "design": "bug03_msb_first",
+  "test": "test_busy_flag",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug03_msb_first/test_busy_flag.log",
+  "vcd": null
+ },
+ {
+  "design": "bug03_msb_first",
+  "test": "test_rx_external",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/bug03_msb_first/test_rx_external.log",
+  "vcd": null
+ },
+ {
+  "design": "bug03_msb_first",
+  "test": "test_rx_tolerance",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/bug03_msb_first/test_rx_tolerance.log",
+  "vcd": null
+ },
+ {
+  "design": "bug04_bad_stop",
+  "test": "test_single_byte",
+  "passed": false,
+  "message": "sent 0x55, received nothing",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/bug04_bad_stop/test_single_byte.log",
+  "vcd": "results/runs/bug04_bad_stop/test_single_byte.vcd"
+ },
+ {
+  "design": "bug04_bad_stop",
+  "test": "test_all_bytes",
+  "passed": false,
+  "message": "sent 0x00, received nothing",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 23315.0,
+  "log": "results/runs/bug04_bad_stop/test_all_bytes.log",
+  "vcd": "results/runs/bug04_bad_stop/test_all_bytes.vcd"
+ },
+ {
+  "design": "bug04_bad_stop",
+  "test": "test_back_to_back",
+  "passed": false,
+  "message": "sent 0x44, received nothing",
+  "fail_time_ns": 51880,
+  "sim_time_ns": 51880.0,
+  "log": "results/runs/bug04_bad_stop/test_back_to_back.log",
+  "vcd": "results/runs/bug04_bad_stop/test_back_to_back.vcd"
+ },
+ {
+  "design": "bug04_bad_stop",
+  "test": "test_start_stop_bits",
+  "passed": false,
+  "message": "stop bit is 0, expected 1 (byte 0x01)",
+  "fail_time_ns": 1745,
+  "sim_time_ns": 16200.0,
+  "log": "results/runs/bug04_bad_stop/test_start_stop_bits.log",
+  "vcd": "results/runs/bug04_bad_stop/test_start_stop_bits.vcd"
+ },
+ {
+  "design": "bug04_bad_stop",
+  "test": "test_bit_timing",
+  "passed": false,
+  "message": "bit 8 lasts 32 clocks, expected 16",
+  "fail_time_ns": 2135,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug04_bad_stop/test_bit_timing.log",
+  "vcd": "results/runs/bug04_bad_stop/test_bit_timing.vcd"
+ },
+ {
+  "design": "bug04_bad_stop",
+  "test": "test_reset_mid_frame",
+  "passed": false,
+  "message": "after reset sent 0x3C, received nothing",
+  "fail_time_ns": 4025,
+  "sim_time_ns": 13445.0,
+  "log": "results/runs/bug04_bad_stop/test_reset_mid_frame.log",
+  "vcd": "results/runs/bug04_bad_stop/test_reset_mid_frame.vcd"
+ },
+ {
+  "design": "bug04_bad_stop",
+  "test": "test_bad_stop_bit",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/bug04_bad_stop/test_bad_stop_bit.log",
+  "vcd": null
+ },
+ {
+  "design": "bug04_bad_stop",
+  "test": "test_busy_flag",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug04_bad_stop/test_busy_flag.log",
+  "vcd": null
+ },
+ {
+  "design": "bug04_bad_stop",
+  "test": "test_rx_external",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/bug04_bad_stop/test_rx_external.log",
+  "vcd": null
+ },
+ {
+  "design": "bug04_bad_stop",
+  "test": "test_rx_tolerance",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/bug04_bad_stop/test_rx_tolerance.log",
+  "vcd": null
+ },
+ {
+  "design": "bug05_short_byte",
+  "test": "test_single_byte",
+  "passed": false,
+  "message": "sent 0x55, received 0xD5",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/bug05_short_byte/test_single_byte.log",
+  "vcd": "results/runs/bug05_short_byte/test_single_byte.vcd"
+ },
+ {
+  "design": "bug05_short_byte",
+  "test": "test_all_bytes",
+  "passed": false,
+  "message": "sent 0x00, received 0x80",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 23315.0,
+  "log": "results/runs/bug05_short_byte/test_all_bytes.log",
+  "vcd": "results/runs/bug05_short_byte/test_all_bytes.vcd"
+ },
+ {
+  "design": "bug05_short_byte",
+  "test": "test_back_to_back",
+  "passed": false,
+  "message": "sent 0x44, received 0x3F",
+  "fail_time_ns": 46920,
+  "sim_time_ns": 46920.0,
+  "log": "results/runs/bug05_short_byte/test_back_to_back.log",
+  "vcd": "results/runs/bug05_short_byte/test_back_to_back.vcd"
+ },
+ {
+  "design": "bug05_short_byte",
+  "test": "test_start_stop_bits",
+  "passed": false,
+  "message": "line carries 0x81, expected 0x01",
+  "fail_time_ns": 1745,
+  "sim_time_ns": 16200.0,
+  "log": "results/runs/bug05_short_byte/test_start_stop_bits.log",
+  "vcd": "results/runs/bug05_short_byte/test_start_stop_bits.vcd"
+ },
+ {
+  "design": "bug05_short_byte",
+  "test": "test_bit_timing",
+  "passed": false,
+  "message": "saw 7 bit edges, expected 9",
+  "fail_time_ns": 2135,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug05_short_byte/test_bit_timing.log",
+  "vcd": "results/runs/bug05_short_byte/test_bit_timing.vcd"
+ },
+ {
+  "design": "bug05_short_byte",
+  "test": "test_reset_mid_frame",
+  "passed": false,
+  "message": "after reset sent 0x3C, received 0xBC",
+  "fail_time_ns": 4025,
+  "sim_time_ns": 13445.0,
+  "log": "results/runs/bug05_short_byte/test_reset_mid_frame.log",
+  "vcd": "results/runs/bug05_short_byte/test_reset_mid_frame.vcd"
+ },
+ {
+  "design": "bug05_short_byte",
+  "test": "test_bad_stop_bit",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/bug05_short_byte/test_bad_stop_bit.log",
+  "vcd": null
+ },
+ {
+  "design": "bug05_short_byte",
+  "test": "test_busy_flag",
+  "passed": false,
+  "message": "tx_busy high for 144 clocks, expected 160",
+  "fail_time_ns": 2135,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug05_short_byte/test_busy_flag.log",
+  "vcd": "results/runs/bug05_short_byte/test_busy_flag.vcd"
+ },
+ {
+  "design": "bug05_short_byte",
+  "test": "test_rx_external",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/bug05_short_byte/test_rx_external.log",
+  "vcd": null
+ },
+ {
+  "design": "bug05_short_byte",
+  "test": "test_rx_tolerance",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/bug05_short_byte/test_rx_tolerance.log",
+  "vcd": null
+ },
+ {
+  "design": "bug06_edge_sample",
+  "test": "test_single_byte",
+  "passed": false,
+  "message": "sent 0x55, received nothing",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/bug06_edge_sample/test_single_byte.log",
+  "vcd": "results/runs/bug06_edge_sample/test_single_byte.vcd"
+ },
+ {
+  "design": "bug06_edge_sample",
+  "test": "test_all_bytes",
+  "passed": false,
+  "message": "sent 0x00, received 0x80",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 23315.0,
+  "log": "results/runs/bug06_edge_sample/test_all_bytes.log",
+  "vcd": "results/runs/bug06_edge_sample/test_all_bytes.vcd"
+ },
+ {
+  "design": "bug06_edge_sample",
+  "test": "test_back_to_back",
+  "passed": false,
+  "message": "sent 0x44, received 0xA2",
+  "fail_time_ns": 51880,
+  "sim_time_ns": 51880.0,
+  "log": "results/runs/bug06_edge_sample/test_back_to_back.log",
+  "vcd": "results/runs/bug06_edge_sample/test_back_to_back.vcd"
+ },
+ {
+  "design": "bug06_edge_sample",
+  "test": "test_start_stop_bits",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 16200.0,
+  "log": "results/runs/bug06_edge_sample/test_start_stop_bits.log",
+  "vcd": null
+ },
+ {
+  "design": "bug06_edge_sample",
+  "test": "test_bit_timing",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug06_edge_sample/test_bit_timing.log",
+  "vcd": null
+ },
+ {
+  "design": "bug06_edge_sample",
+  "test": "test_reset_mid_frame",
+  "passed": false,
+  "message": "after reset sent 0x3C, received 0x9E",
+  "fail_time_ns": 4025,
+  "sim_time_ns": 13445.0,
+  "log": "results/runs/bug06_edge_sample/test_reset_mid_frame.log",
+  "vcd": "results/runs/bug06_edge_sample/test_reset_mid_frame.vcd"
+ },
+ {
+  "design": "bug06_edge_sample",
+  "test": "test_bad_stop_bit",
+  "passed": false,
+  "message": "rx_error pulsed 0 times, expected 1",
+  "fail_time_ns": 2100,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/bug06_edge_sample/test_bad_stop_bit.log",
+  "vcd": "results/runs/bug06_edge_sample/test_bad_stop_bit.vcd"
+ },
+ {
+  "design": "bug06_edge_sample",
+  "test": "test_busy_flag",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug06_edge_sample/test_busy_flag.log",
+  "vcd": null
+ },
+ {
+  "design": "bug06_edge_sample",
+  "test": "test_rx_external",
+  "passed": false,
+  "message": "sent 0x01, received 0xF8",
+  "fail_time_ns": 21510,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/bug06_edge_sample/test_rx_external.log",
+  "vcd": "results/runs/bug06_edge_sample/test_rx_external.vcd"
+ },
+ {
+  "design": "bug06_edge_sample",
+  "test": "test_rx_tolerance",
+  "passed": false,
+  "message": "sent 0xEB, received 0x78",
+  "fail_time_ns": 31150,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/bug06_edge_sample/test_rx_tolerance.log",
+  "vcd": "results/runs/bug06_edge_sample/test_rx_tolerance.vcd"
+ },
+ {
+  "design": "bug07_busy_stuck",
+  "test": "test_single_byte",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/bug07_busy_stuck/test_single_byte.log",
+  "vcd": null
+ },
+ {
+  "design": "bug07_busy_stuck",
+  "test": "test_all_bytes",
+  "passed": false,
+  "message": "tx_busy still high, could not send 0x01",
+  "fail_time_ns": 5185,
+  "sim_time_ns": 5185.0,
+  "log": "results/runs/bug07_busy_stuck/test_all_bytes.log",
+  "vcd": "results/runs/bug07_busy_stuck/test_all_bytes.vcd"
+ },
+ {
+  "design": "bug07_busy_stuck",
+  "test": "test_back_to_back",
+  "passed": false,
+  "message": "tx_busy still high, could not send 0x20",
+  "fail_time_ns": 3265,
+  "sim_time_ns": 5180.0,
+  "log": "results/runs/bug07_busy_stuck/test_back_to_back.log",
+  "vcd": "results/runs/bug07_busy_stuck/test_back_to_back.vcd"
+ },
+ {
+  "design": "bug07_busy_stuck",
+  "test": "test_start_stop_bits",
+  "passed": false,
+  "message": "tx_busy still high, could not send 0x80",
+  "fail_time_ns": 5265,
+  "sim_time_ns": 5265.0,
+  "log": "results/runs/bug07_busy_stuck/test_start_stop_bits.log",
+  "vcd": "results/runs/bug07_busy_stuck/test_start_stop_bits.vcd"
+ },
+ {
+  "design": "bug07_busy_stuck",
+  "test": "test_bit_timing",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug07_busy_stuck/test_bit_timing.log",
+  "vcd": null
+ },
+ {
+  "design": "bug07_busy_stuck",
+  "test": "test_reset_mid_frame",
+  "passed": false,
+  "message": "tx_busy still high, could not send 0xA5",
+  "fail_time_ns": 7235,
+  "sim_time_ns": 19825.0,
+  "log": "results/runs/bug07_busy_stuck/test_reset_mid_frame.log",
+  "vcd": "results/runs/bug07_busy_stuck/test_reset_mid_frame.vcd"
+ },
+ {
+  "design": "bug07_busy_stuck",
+  "test": "test_bad_stop_bit",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/bug07_busy_stuck/test_bad_stop_bit.log",
+  "vcd": null
+ },
+ {
+  "design": "bug07_busy_stuck",
+  "test": "test_busy_flag",
+  "passed": false,
+  "message": "tx_busy high for 208 clocks, expected 160",
+  "fail_time_ns": 2135,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug07_busy_stuck/test_busy_flag.log",
+  "vcd": "results/runs/bug07_busy_stuck/test_busy_flag.vcd"
+ },
+ {
+  "design": "bug07_busy_stuck",
+  "test": "test_rx_external",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/bug07_busy_stuck/test_rx_external.log",
+  "vcd": null
+ },
+ {
+  "design": "bug07_busy_stuck",
+  "test": "test_rx_tolerance",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/bug07_busy_stuck/test_rx_tolerance.log",
+  "vcd": null
+ },
+ {
+  "design": "bug08_wrong_state",
+  "test": "test_single_byte",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/bug08_wrong_state/test_single_byte.log",
+  "vcd": null
+ },
+ {
+  "design": "bug08_wrong_state",
+  "test": "test_all_bytes",
+  "passed": false,
+  "message": "sent 0x01, received 0x55",
+  "fail_time_ns": 3915,
+  "sim_time_ns": 25255.0,
+  "log": "results/runs/bug08_wrong_state/test_all_bytes.log",
+  "vcd": "results/runs/bug08_wrong_state/test_all_bytes.vcd"
+ },
+ {
+  "design": "bug08_wrong_state",
+  "test": "test_back_to_back",
+  "passed": false,
+  "message": "sent 0x20, received 0x55",
+  "fail_time_ns": 4180,
+  "sim_time_ns": 4180.0,
+  "log": "results/runs/bug08_wrong_state/test_back_to_back.log",
+  "vcd": "results/runs/bug08_wrong_state/test_back_to_back.vcd"
+ },
+ {
+  "design": "bug08_wrong_state",
+  "test": "test_start_stop_bits",
+  "passed": false,
+  "message": "start bit is 1, expected 0 (byte 0x80)",
+  "fail_time_ns": 3765,
+  "sim_time_ns": 16200.0,
+  "log": "results/runs/bug08_wrong_state/test_start_stop_bits.log",
+  "vcd": "results/runs/bug08_wrong_state/test_start_stop_bits.vcd"
+ },
+ {
+  "design": "bug08_wrong_state",
+  "test": "test_bit_timing",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug08_wrong_state/test_bit_timing.log",
+  "vcd": null
+ },
+ {
+  "design": "bug08_wrong_state",
+  "test": "test_reset_mid_frame",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 13445.0,
+  "log": "results/runs/bug08_wrong_state/test_reset_mid_frame.log",
+  "vcd": null
+ },
+ {
+  "design": "bug08_wrong_state",
+  "test": "test_bad_stop_bit",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/bug08_wrong_state/test_bad_stop_bit.log",
+  "vcd": null
+ },
+ {
+  "design": "bug08_wrong_state",
+  "test": "test_busy_flag",
+  "passed": false,
+  "message": "tx_done high for 2 clocks, expected 1",
+  "fail_time_ns": 2135,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug08_wrong_state/test_busy_flag.log",
+  "vcd": "results/runs/bug08_wrong_state/test_busy_flag.vcd"
+ },
+ {
+  "design": "bug08_wrong_state",
+  "test": "test_rx_external",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/bug08_wrong_state/test_rx_external.log",
+  "vcd": null
+ },
+ {
+  "design": "bug08_wrong_state",
+  "test": "test_rx_tolerance",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/bug08_wrong_state/test_rx_tolerance.log",
+  "vcd": null
+ },
+ {
+  "design": "bug09_wrong_shift",
+  "test": "test_single_byte",
+  "passed": false,
+  "message": "sent 0x55, received 0xAA",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/bug09_wrong_shift/test_single_byte.log",
+  "vcd": "results/runs/bug09_wrong_shift/test_single_byte.vcd"
+ },
+ {
+  "design": "bug09_wrong_shift",
+  "test": "test_all_bytes",
+  "passed": false,
+  "message": "sent 0x01, received 0x80",
+  "fail_time_ns": 3915,
+  "sim_time_ns": 25255.0,
+  "log": "results/runs/bug09_wrong_shift/test_all_bytes.log",
+  "vcd": "results/runs/bug09_wrong_shift/test_all_bytes.vcd"
+ },
+ {
+  "design": "bug09_wrong_shift",
+  "test": "test_back_to_back",
+  "passed": false,
+  "message": "sent 0x44, received 0x22",
+  "fail_time_ns": 51880,
+  "sim_time_ns": 51880.0,
+  "log": "results/runs/bug09_wrong_shift/test_back_to_back.log",
+  "vcd": "results/runs/bug09_wrong_shift/test_back_to_back.vcd"
+ },
+ {
+  "design": "bug09_wrong_shift",
+  "test": "test_start_stop_bits",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 16200.0,
+  "log": "results/runs/bug09_wrong_shift/test_start_stop_bits.log",
+  "vcd": null
+ },
+ {
+  "design": "bug09_wrong_shift",
+  "test": "test_bit_timing",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug09_wrong_shift/test_bit_timing.log",
+  "vcd": null
+ },
+ {
+  "design": "bug09_wrong_shift",
+  "test": "test_reset_mid_frame",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 13445.0,
+  "log": "results/runs/bug09_wrong_shift/test_reset_mid_frame.log",
+  "vcd": null
+ },
+ {
+  "design": "bug09_wrong_shift",
+  "test": "test_bad_stop_bit",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/bug09_wrong_shift/test_bad_stop_bit.log",
+  "vcd": null
+ },
+ {
+  "design": "bug09_wrong_shift",
+  "test": "test_busy_flag",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug09_wrong_shift/test_busy_flag.log",
+  "vcd": null
+ },
+ {
+  "design": "bug09_wrong_shift",
+  "test": "test_rx_external",
+  "passed": false,
+  "message": "sent 0x01, received 0x80",
+  "fail_time_ns": 21510,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/bug09_wrong_shift/test_rx_external.log",
+  "vcd": "results/runs/bug09_wrong_shift/test_rx_external.vcd"
+ },
+ {
+  "design": "bug09_wrong_shift",
+  "test": "test_rx_tolerance",
+  "passed": false,
+  "message": "sent 0xCC, received 0x33",
+  "fail_time_ns": 31150,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/bug09_wrong_shift/test_rx_tolerance.log",
+  "vcd": "results/runs/bug09_wrong_shift/test_rx_tolerance.vcd"
+ },
+ {
+  "design": "bug10_no_start",
+  "test": "test_single_byte",
+  "passed": false,
+  "message": "sent 0x55, received 0xD5",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/bug10_no_start/test_single_byte.log",
+  "vcd": "results/runs/bug10_no_start/test_single_byte.vcd"
+ },
+ {
+  "design": "bug10_no_start",
+  "test": "test_all_bytes",
+  "passed": false,
+  "message": "sent 0x00, received 0x80",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 23315.0,
+  "log": "results/runs/bug10_no_start/test_all_bytes.log",
+  "vcd": "results/runs/bug10_no_start/test_all_bytes.vcd"
+ },
+ {
+  "design": "bug10_no_start",
+  "test": "test_back_to_back",
+  "passed": false,
+  "message": "sent 0x44, received 0x9E",
+  "fail_time_ns": 46920,
+  "sim_time_ns": 46920.0,
+  "log": "results/runs/bug10_no_start/test_back_to_back.log",
+  "vcd": "results/runs/bug10_no_start/test_back_to_back.vcd"
+ },
+ {
+  "design": "bug10_no_start",
+  "test": "test_start_stop_bits",
+  "passed": false,
+  "message": "start bit is 1, expected 0 (byte 0x01)",
+  "fail_time_ns": 1745,
+  "sim_time_ns": 16200.0,
+  "log": "results/runs/bug10_no_start/test_start_stop_bits.log",
+  "vcd": "results/runs/bug10_no_start/test_start_stop_bits.vcd"
+ },
+ {
+  "design": "bug10_no_start",
+  "test": "test_bit_timing",
+  "passed": false,
+  "message": "saw 7 bit edges, expected 9",
+  "fail_time_ns": 2135,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug10_no_start/test_bit_timing.log",
+  "vcd": "results/runs/bug10_no_start/test_bit_timing.vcd"
+ },
+ {
+  "design": "bug10_no_start",
+  "test": "test_reset_mid_frame",
+  "passed": false,
+  "message": "after reset sent 0x3C, received 0x9E",
+  "fail_time_ns": 4025,
+  "sim_time_ns": 13445.0,
+  "log": "results/runs/bug10_no_start/test_reset_mid_frame.log",
+  "vcd": "results/runs/bug10_no_start/test_reset_mid_frame.vcd"
+ },
+ {
+  "design": "bug10_no_start",
+  "test": "test_bad_stop_bit",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/bug10_no_start/test_bad_stop_bit.log",
+  "vcd": null
+ },
+ {
+  "design": "bug10_no_start",
+  "test": "test_busy_flag",
+  "passed": false,
+  "message": "tx_busy high for 144 clocks, expected 160",
+  "fail_time_ns": 2135,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug10_no_start/test_busy_flag.log",
+  "vcd": "results/runs/bug10_no_start/test_busy_flag.vcd"
+ },
+ {
+  "design": "bug10_no_start",
+  "test": "test_rx_external",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/bug10_no_start/test_rx_external.log",
+  "vcd": null
+ },
+ {
+  "design": "bug10_no_start",
+  "test": "test_rx_tolerance",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/bug10_no_start/test_rx_tolerance.log",
+  "vcd": null
+ },
+ {
+  "design": "bug11_blocking",
+  "test": "test_single_byte",
+  "passed": false,
+  "message": "sent 0x55, received 0x95",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/bug11_blocking/test_single_byte.log",
+  "vcd": "results/runs/bug11_blocking/test_single_byte.vcd"
+ },
+ {
+  "design": "bug11_blocking",
+  "test": "test_all_bytes",
+  "passed": false,
+  "message": "sent 0x00, received 0x80",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 23315.0,
+  "log": "results/runs/bug11_blocking/test_all_bytes.log",
+  "vcd": "results/runs/bug11_blocking/test_all_bytes.vcd"
+ },
+ {
+  "design": "bug11_blocking",
+  "test": "test_back_to_back",
+  "passed": false,
+  "message": "sent 0x44, received 0x7F",
+  "fail_time_ns": 48780,
+  "sim_time_ns": 48780.0,
+  "log": "results/runs/bug11_blocking/test_back_to_back.log",
+  "vcd": "results/runs/bug11_blocking/test_back_to_back.vcd"
+ },
+ {
+  "design": "bug11_blocking",
+  "test": "test_start_stop_bits",
+  "passed": false,
+  "message": "line carries 0x81, expected 0x01",
+  "fail_time_ns": 1745,
+  "sim_time_ns": 16200.0,
+  "log": "results/runs/bug11_blocking/test_start_stop_bits.log",
+  "vcd": "results/runs/bug11_blocking/test_start_stop_bits.vcd"
+ },
+ {
+  "design": "bug11_blocking",
+  "test": "test_bit_timing",
+  "passed": false,
+  "message": "bit 0 lasts 15 clocks, expected 16",
+  "fail_time_ns": 2135,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug11_blocking/test_bit_timing.log",
+  "vcd": "results/runs/bug11_blocking/test_bit_timing.vcd"
+ },
+ {
+  "design": "bug11_blocking",
+  "test": "test_reset_mid_frame",
+  "passed": false,
+  "message": "after reset sent 0x3C, received 0xBC",
+  "fail_time_ns": 4025,
+  "sim_time_ns": 13445.0,
+  "log": "results/runs/bug11_blocking/test_reset_mid_frame.log",
+  "vcd": "results/runs/bug11_blocking/test_reset_mid_frame.vcd"
+ },
+ {
+  "design": "bug11_blocking",
+  "test": "test_bad_stop_bit",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/bug11_blocking/test_bad_stop_bit.log",
+  "vcd": null
+ },
+ {
+  "design": "bug11_blocking",
+  "test": "test_busy_flag",
+  "passed": false,
+  "message": "tx_busy high for 150 clocks, expected 160",
+  "fail_time_ns": 2135,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug11_blocking/test_busy_flag.log",
+  "vcd": "results/runs/bug11_blocking/test_busy_flag.vcd"
+ },
+ {
+  "design": "bug11_blocking",
+  "test": "test_rx_external",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/bug11_blocking/test_rx_external.log",
+  "vcd": null
+ },
+ {
+  "design": "bug11_blocking",
+  "test": "test_rx_tolerance",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/bug11_blocking/test_rx_tolerance.log",
+  "vcd": null
+ },
+ {
+  "design": "bug12_long_valid",
+  "test": "test_single_byte",
+  "passed": false,
+  "message": "sent 1 bytes, received 2 bytes",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 1975.0,
+  "log": "results/runs/bug12_long_valid/test_single_byte.log",
+  "vcd": "results/runs/bug12_long_valid/test_single_byte.vcd"
+ },
+ {
+  "design": "bug12_long_valid",
+  "test": "test_all_bytes",
+  "passed": false,
+  "message": "sent 0x00, received 0x00 0x00",
+  "fail_time_ns": 1975,
+  "sim_time_ns": 23315.0,
+  "log": "results/runs/bug12_long_valid/test_all_bytes.log",
+  "vcd": "results/runs/bug12_long_valid/test_all_bytes.vcd"
+ },
+ {
+  "design": "bug12_long_valid",
+  "test": "test_back_to_back",
+  "passed": false,
+  "message": "sent 0x20, received 0x44",
+  "fail_time_ns": 51880,
+  "sim_time_ns": 51880.0,
+  "log": "results/runs/bug12_long_valid/test_back_to_back.log",
+  "vcd": "results/runs/bug12_long_valid/test_back_to_back.vcd"
+ },
+ {
+  "design": "bug12_long_valid",
+  "test": "test_start_stop_bits",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 16200.0,
+  "log": "results/runs/bug12_long_valid/test_start_stop_bits.log",
+  "vcd": null
+ },
+ {
+  "design": "bug12_long_valid",
+  "test": "test_bit_timing",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug12_long_valid/test_bit_timing.log",
+  "vcd": null
+ },
+ {
+  "design": "bug12_long_valid",
+  "test": "test_reset_mid_frame",
+  "passed": false,
+  "message": "after reset sent 0x3C, received 0x3C 0x3C",
+  "fail_time_ns": 4025,
+  "sim_time_ns": 13445.0,
+  "log": "results/runs/bug12_long_valid/test_reset_mid_frame.log",
+  "vcd": "results/runs/bug12_long_valid/test_reset_mid_frame.vcd"
+ },
+ {
+  "design": "bug12_long_valid",
+  "test": "test_bad_stop_bit",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2100.0,
+  "log": "results/runs/bug12_long_valid/test_bad_stop_bit.log",
+  "vcd": null
+ },
+ {
+  "design": "bug12_long_valid",
+  "test": "test_busy_flag",
+  "passed": true,
+  "message": "",
+  "fail_time_ns": null,
+  "sim_time_ns": 2135.0,
+  "log": "results/runs/bug12_long_valid/test_busy_flag.log",
+  "vcd": null
+ },
+ {
+  "design": "bug12_long_valid",
+  "test": "test_rx_external",
+  "passed": false,
+  "message": "sent 0x80, received 0x01",
+  "fail_time_ns": 21510,
+  "sim_time_ns": 21510.0,
+  "log": "results/runs/bug12_long_valid/test_rx_external.log",
+  "vcd": "results/runs/bug12_long_valid/test_rx_external.vcd"
+ },
+ {
+  "design": "bug12_long_valid",
+  "test": "test_rx_tolerance",
+  "passed": false,
+  "message": "sent 0xFC, received 0xCC",
+  "fail_time_ns": 31150,
+  "sim_time_ns": 31150.0,
+  "log": "results/runs/bug12_long_valid/test_rx_tolerance.log",
+  "vcd": "results/runs/bug12_long_valid/test_rx_tolerance.vcd"
+ }
+]

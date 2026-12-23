@@ -1,0 +1,156 @@
+{
+ "rows": 210,
+ "variants": 53,
+ "features": 69,
+ "comparison": [
+  {
+   "model": "Logistic Regression",
+   "accuracy": 0.9182,
+   "acc_std": 0.0649,
+   "macro_f1": 0.9024,
+   "f1_std": 0.0744
+  },
+  {
+   "model": "Extra Trees",
+   "accuracy": 0.913,
+   "acc_std": 0.0565,
+   "macro_f1": 0.8978,
+   "f1_std": 0.06
+  },
+  {
+   "model": "LightGBM",
+   "accuracy": 0.8822,
+   "acc_std": 0.0684,
+   "macro_f1": 0.8592,
+   "f1_std": 0.0731
+  },
+  {
+   "model": "Random Forest",
+   "accuracy": 0.8756,
+   "acc_std": 0.0602,
+   "macro_f1": 0.8583,
+   "f1_std": 0.0659
+  },
+  {
+   "model": "Hist Gradient Boosting",
+   "accuracy": 0.88,
+   "acc_std": 0.0777,
+   "macro_f1": 0.8572,
+   "f1_std": 0.0958
+  },
+  {
+   "model": "Neural Network (MLP)",
+   "accuracy": 0.8714,
+   "acc_std": 0.075,
+   "macro_f1": 0.8425,
+   "f1_std": 0.0918
+  },
+  {
+   "model": "k-Nearest Neighbours",
+   "accuracy": 0.8523,
+   "acc_std": 0.0702,
+   "macro_f1": 0.8309,
+   "f1_std": 0.0694
+  },
+  {
+   "model": "Naive Bayes",
+   "accuracy": 0.8543,
+   "acc_std": 0.0897,
+   "macro_f1": 0.8273,
+   "f1_std": 0.1109
+  },
+  {
+   "model": "XGBoost",
+   "accuracy": 0.8402,
+   "acc_std": 0.0874,
+   "macro_f1": 0.8121,
+   "f1_std": 0.1033
+  },
+  {
+   "model": "SVM (RBF)",
+   "accuracy": 0.825,
+   "acc_std": 0.0853,
+   "macro_f1": 0.7916,
+   "f1_std": 0.0953
+  }
+ ],
+ "best3": [
+  "Logistic Regression",
+  "Extra Trees",
+  "LightGBM"
+ ],
+ "nested": {
+  "Logistic Regression": {
+   "accuracy": 0.8880876068376069,
+   "std": 0.05277801507399814
+  },
+  "Extra Trees": {
+   "accuracy": 0.8791844729344729,
+   "std": 0.0673518990442259
+  },
+  "LightGBM": {
+   "accuracy": 0.8767806267806268,
+   "std": 0.07584550457208473
+  },
+  "Ensemble": {
+   "accuracy": 0.9265491452991452,
+   "std": 0.0714645524334048
+  }
+ },
+ "ensemble_top3_accuracy": 0.9626068376068376,
+ "official": {
+  "at_16_clocks": {
+   "n": 12,
+   "top1": 11,
+   "top3": 12,
+   "module": 12
+  },
+  "all_baud_settings": {
+   "n": 48,
+   "top1": 44,
+   "module": 48
+  },
+  "per_model_at_16": {
+   "Logistic Regression": 10,
+   "Extra Trees": 12,
+   "LightGBM": 11
+  },
+  "mistakes": [
+   {
+    "bug": "start_bit_missing",
+    "cpb": 8,
+    "predicted": "bit_count_short"
+   },
+   {
+    "bug": "start_bit_missing",
+    "cpb": 12,
+    "predicted": "tx_msb_first"
+   },
+   {
+    "bug": "start_bit_missing",
+    "cpb": 16,
+    "predicted": "shift_wrong_direction"
+   },
+   {
+    "bug": "start_bit_missing",
+    "cpb": 24,
+    "predicted": "tx_msb_first"
+   }
+  ]
+ },
+ "settings": {
+  "Logistic Regression": {
+   "logisticregression__C": "10"
+  },
+  "Extra Trees": {
+   "max_depth": "None",
+   "max_features": "0.3",
+   "min_samples_leaf": "2"
+  },
+  "LightGBM": {
+   "colsample_bytree": "0.3",
+   "learning_rate": "0.1",
+   "num_leaves": "15"
+  }
+ }
+}

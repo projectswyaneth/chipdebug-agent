@@ -1,0 +1,74 @@
+{
+  "bug01_wrong_baud": {
+    "label": "baud_count_too_long",
+    "module": "uart_tx.v",
+    "signal": "baud_cnt",
+    "cause": "Baud counter counts one clock too many per bit"
+  },
+  "bug02_no_reset": {
+    "label": "reset_incomplete",
+    "module": "uart_tx.v",
+    "signal": "state",
+    "cause": "Reset does not clear the state machine"
+  },
+  "bug03_msb_first": {
+    "label": "tx_msb_first",
+    "module": "uart_tx.v",
+    "signal": "shift",
+    "cause": "Data is sent MSB first instead of LSB first"
+  },
+  "bug04_bad_stop": {
+    "label": "stop_bit_low",
+    "module": "uart_tx.v",
+    "signal": "tx",
+    "cause": "Stop bit is 0 instead of 1"
+  },
+  "bug05_short_byte": {
+    "label": "bit_count_short",
+    "module": "uart_tx.v",
+    "signal": "bit_idx",
+    "cause": "Bit counter stops one bit early, the last data bit is lost"
+  },
+  "bug06_edge_sample": {
+    "label": "rx_sample_edge",
+    "module": "uart_rx.v",
+    "signal": "baud_cnt",
+    "cause": "Receiver samples at the edge of the bit, not the middle"
+  },
+  "bug07_busy_stuck": {
+    "label": "busy_stuck_high",
+    "module": "uart_tx.v",
+    "signal": "tx_busy",
+    "cause": "tx_busy never goes low, so no second byte is sent"
+  },
+  "bug08_wrong_state": {
+    "label": "fsm_wrong_next_state",
+    "module": "uart_tx.v",
+    "signal": "state",
+    "cause": "Wrong next state after STOP (goes to DATA, not IDLE)"
+  },
+  "bug09_wrong_shift": {
+    "label": "shift_wrong_direction",
+    "module": "uart_rx.v",
+    "signal": "shift",
+    "cause": "Shift register shifts the wrong way"
+  },
+  "bug10_no_start": {
+    "label": "start_bit_missing",
+    "module": "uart_tx.v",
+    "signal": "state",
+    "cause": "Start bit is missing"
+  },
+  "bug11_blocking": {
+    "label": "blocking_assignment",
+    "module": "uart_tx.v",
+    "signal": "baud_cnt",
+    "cause": "Blocking = used instead of non-blocking <= in a clocked block"
+  },
+  "bug12_long_valid": {
+    "label": "valid_pulse_long",
+    "module": "uart_rx.v",
+    "signal": "rx_valid",
+    "cause": "rx_valid pulse lasts two clocks instead of one"
+  }
+}

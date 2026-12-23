@@ -1,0 +1,14 @@
+{
+ "D01": "bug05_short_byte",
+ "D02": "bug07_busy_stuck",
+ "D03": "bug11_blocking",
+ "D04": "bug01_wrong_baud",
+ "D05": "bug02_no_reset",
+ "D06": "bug04_bad_stop",
+ "D07": "bug09_wrong_shift",
+ "D08": "bug08_wrong_state",
+ "D09": "bug03_msb_first",
+ "D10": "bug06_edge_sample",
+ "D11": "bug10_no_start",
+ "D12": "bug12_long_valid"
+}

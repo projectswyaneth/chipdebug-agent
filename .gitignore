@@ -1,0 +1,10 @@
+__pycache__/
+*.vvp
+results/runs/
+results/*.vcd
+results/*.log
+agent/index/
+sim_build/
+.pytest_cache/
+results/llm_cache/
+docs/GUIDE.md

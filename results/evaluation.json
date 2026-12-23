@@ -1,0 +1,571 @@
+{
+ "retrieval": {
+  "hit@1": "4/12",
+  "hit@3": "8/12",
+  "hit@4": "8/12"
+ },
+ "ml_rag": {
+  "llm": null,
+  "n": 12,
+  "top1": 11,
+  "module": 12,
+  "mean_seconds": 0.09,
+  "cases": [
+   {
+    "design": "D01",
+    "bug": "bug05_short_byte",
+    "true": "bit_count_short",
+    "predicted": "bit_count_short",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 0.48,
+    "evidence": "7/7",
+    "confidence": "medium"
+   },
+   {
+    "design": "D02",
+    "bug": "bug07_busy_stuck",
+    "true": "busy_stuck_high",
+    "predicted": "busy_stuck_high",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 0.05,
+    "evidence": "6/6",
+    "confidence": "high"
+   },
+   {
+    "design": "D03",
+    "bug": "bug11_blocking",
+    "true": "blocking_assignment",
+    "predicted": "blocking_assignment",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 0.05,
+    "evidence": "7/7",
+    "confidence": "high"
+   },
+   {
+    "design": "D04",
+    "bug": "bug01_wrong_baud",
+    "true": "baud_count_too_long",
+    "predicted": "baud_count_too_long",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 0.05,
+    "evidence": "6/6",
+    "confidence": "medium"
+   },
+   {
+    "design": "D05",
+    "bug": "bug02_no_reset",
+    "true": "reset_incomplete",
+    "predicted": "reset_incomplete",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 0.05,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D06",
+    "bug": "bug04_bad_stop",
+    "true": "stop_bit_low",
+    "predicted": "stop_bit_low",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 0.05,
+    "evidence": "5/5",
+    "confidence": "high"
+   },
+   {
+    "design": "D07",
+    "bug": "bug09_wrong_shift",
+    "true": "shift_wrong_direction",
+    "predicted": "shift_wrong_direction",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 0.06,
+    "evidence": "4/4",
+    "confidence": "medium"
+   },
+   {
+    "design": "D08",
+    "bug": "bug08_wrong_state",
+    "true": "fsm_wrong_next_state",
+    "predicted": "fsm_wrong_next_state",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 0.07,
+    "evidence": "8/8",
+    "confidence": "medium"
+   },
+   {
+    "design": "D09",
+    "bug": "bug03_msb_first",
+    "true": "tx_msb_first",
+    "predicted": "tx_msb_first",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 0.06,
+    "evidence": "5/5",
+    "confidence": "high"
+   },
+   {
+    "design": "D10",
+    "bug": "bug06_edge_sample",
+    "true": "rx_sample_edge",
+    "predicted": "rx_sample_edge",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 0.05,
+    "evidence": "7/7",
+    "confidence": "high"
+   },
+   {
+    "design": "D11",
+    "bug": "bug10_no_start",
+    "true": "start_bit_missing",
+    "predicted": "shift_wrong_direction",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 0.05,
+    "evidence": "8/8",
+    "confidence": "low"
+   },
+   {
+    "design": "D12",
+    "bug": "bug12_long_valid",
+    "true": "valid_pulse_long",
+    "predicted": "valid_pulse_long",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 0.06,
+    "evidence": "6/6",
+    "confidence": "high"
+   }
+  ]
+ },
+ "llm": {
+  "llm": "qwen3:4b-instruct",
+  "n": 12,
+  "top1": 4,
+  "module": 12,
+  "mean_seconds": 14.86,
+  "cases": [
+   {
+    "design": "D01",
+    "bug": "bug05_short_byte",
+    "true": "bit_count_short",
+    "predicted": "bit_count_short",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 15.41,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D02",
+    "bug": "bug07_busy_stuck",
+    "true": "busy_stuck_high",
+    "predicted": "busy_stuck_high",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 15.34,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D03",
+    "bug": "bug11_blocking",
+    "true": "blocking_assignment",
+    "predicted": "bit_count_short",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 13.19,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D04",
+    "bug": "bug01_wrong_baud",
+    "true": "baud_count_too_long",
+    "predicted": "bit_count_short",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 12.76,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D05",
+    "bug": "bug02_no_reset",
+    "true": "reset_incomplete",
+    "predicted": "baud_count_too_long",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 16.26,
+    "evidence": "3/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D06",
+    "bug": "bug04_bad_stop",
+    "true": "stop_bit_low",
+    "predicted": "stop_bit_low",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 12.62,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D07",
+    "bug": "bug09_wrong_shift",
+    "true": "shift_wrong_direction",
+    "predicted": "bit_count_short",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 19.44,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D08",
+    "bug": "bug08_wrong_state",
+    "true": "fsm_wrong_next_state",
+    "predicted": "tx_msb_first",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 14.55,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D09",
+    "bug": "bug03_msb_first",
+    "true": "tx_msb_first",
+    "predicted": "tx_msb_first",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 15.93,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D10",
+    "bug": "bug06_edge_sample",
+    "true": "rx_sample_edge",
+    "predicted": "bit_count_short",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 12.6,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D11",
+    "bug": "bug10_no_start",
+    "true": "start_bit_missing",
+    "predicted": "bit_count_short",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 13.66,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D12",
+    "bug": "bug12_long_valid",
+    "true": "valid_pulse_long",
+    "predicted": "bit_count_short",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 16.56,
+    "evidence": "3/4",
+    "confidence": "high"
+   }
+  ]
+ },
+ "llm_rag": {
+  "llm": "qwen3:4b-instruct",
+  "n": 12,
+  "top1": 7,
+  "module": 10,
+  "mean_seconds": 16.24,
+  "cases": [
+   {
+    "design": "D01",
+    "bug": "bug05_short_byte",
+    "true": "bit_count_short",
+    "predicted": "bit_count_short",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 17.88,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D02",
+    "bug": "bug07_busy_stuck",
+    "true": "busy_stuck_high",
+    "predicted": "busy_stuck_high",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 13.76,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D03",
+    "bug": "bug11_blocking",
+    "true": "blocking_assignment",
+    "predicted": "baud_count_too_long",
+    "class_ok": false,
+    "module_ok": false,
+    "seconds": 21.18,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D04",
+    "bug": "bug01_wrong_baud",
+    "true": "baud_count_too_long",
+    "predicted": "stop_bit_low",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 13.54,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D05",
+    "bug": "bug02_no_reset",
+    "true": "reset_incomplete",
+    "predicted": "reset_incomplete",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 15.57,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D06",
+    "bug": "bug04_bad_stop",
+    "true": "stop_bit_low",
+    "predicted": "stop_bit_low",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 13.56,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D07",
+    "bug": "bug09_wrong_shift",
+    "true": "shift_wrong_direction",
+    "predicted": "bit_count_short",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 21.54,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D08",
+    "bug": "bug08_wrong_state",
+    "true": "fsm_wrong_next_state",
+    "predicted": "start_bit_missing",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 14.85,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D09",
+    "bug": "bug03_msb_first",
+    "true": "tx_msb_first",
+    "predicted": "tx_msb_first",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 16.33,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D10",
+    "bug": "bug06_edge_sample",
+    "true": "rx_sample_edge",
+    "predicted": "rx_sample_edge",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 12.86,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D11",
+    "bug": "bug10_no_start",
+    "true": "start_bit_missing",
+    "predicted": "rx_sample_edge",
+    "class_ok": false,
+    "module_ok": false,
+    "seconds": 20.66,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D12",
+    "bug": "bug12_long_valid",
+    "true": "valid_pulse_long",
+    "predicted": "valid_pulse_long",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 13.19,
+    "evidence": "4/4",
+    "confidence": "high"
+   }
+  ]
+ },
+ "agent": {
+  "llm": "qwen3:4b-instruct",
+  "n": 12,
+  "top1": 4,
+  "module": 9,
+  "mean_seconds": 151.56,
+  "cases": [
+   {
+    "design": "D01",
+    "bug": "bug05_short_byte",
+    "true": "bit_count_short",
+    "predicted": "rx_sample_edge",
+    "class_ok": false,
+    "module_ok": false,
+    "seconds": 149.18,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D02",
+    "bug": "bug07_busy_stuck",
+    "true": "busy_stuck_high",
+    "predicted": "busy_stuck_high",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 86.67,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D03",
+    "bug": "bug11_blocking",
+    "true": "blocking_assignment",
+    "predicted": "tx_msb_first",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 174.98,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D04",
+    "bug": "bug01_wrong_baud",
+    "true": "baud_count_too_long",
+    "predicted": "baud_count_too_long",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 185.67,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D05",
+    "bug": "bug02_no_reset",
+    "true": "reset_incomplete",
+    "predicted": "baud_count_too_long",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 83.65,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D06",
+    "bug": "bug04_bad_stop",
+    "true": "stop_bit_low",
+    "predicted": "baud_count_too_long",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 208.35,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D07",
+    "bug": "bug09_wrong_shift",
+    "true": "shift_wrong_direction",
+    "predicted": "shift_wrong_direction",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 129.23,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D08",
+    "bug": "bug08_wrong_state",
+    "true": "fsm_wrong_next_state",
+    "predicted": "rx_sample_edge",
+    "class_ok": false,
+    "module_ok": false,
+    "seconds": 215.23,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D09",
+    "bug": "bug03_msb_first",
+    "true": "tx_msb_first",
+    "predicted": "tx_msb_first",
+    "class_ok": true,
+    "module_ok": true,
+    "seconds": 113.65,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D10",
+    "bug": "bug06_edge_sample",
+    "true": "rx_sample_edge",
+    "predicted": "bit_count_short",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 153.27,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D11",
+    "bug": "bug10_no_start",
+    "true": "start_bit_missing",
+    "predicted": "rx_sample_edge",
+    "class_ok": false,
+    "module_ok": false,
+    "seconds": 225.76,
+    "evidence": "4/4",
+    "confidence": "high"
+   },
+   {
+    "design": "D12",
+    "bug": "bug12_long_valid",
+    "true": "valid_pulse_long",
+    "predicted": "rx_sample_edge",
+    "class_ok": false,
+    "module_ok": true,
+    "seconds": 93.04,
+    "evidence": "4/4",
+    "confidence": "high"
+   }
+  ]
+ }
+}
