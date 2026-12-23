@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ChipDebug results viewer</title>
-<meta name="claude:search" content="An interactive results viewer for a chip-debugging project. Pick one of 12 broken UART designs and compare its simulated wave with the correct one, see which tests failed, what the machine learning models answered, and the changed Verilog line. Deep teal scope screen on top, white detail sections below. Also known as a waveform viewer or debug dashboard.">
+<meta name="claude:search" content="An interactive results viewer for a chip-debugging project. Play a guess-the-bug game against an AI agent, or pick one of 12 broken UART designs and compare its simulated wave with the correct one, see which tests failed, what the machine learning models answered, and the changed Verilog line. Deep teal scope screen on top, white detail sections below. Also known as a waveform viewer or debug dashboard.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f21);--ink:light-dark(#10282a,#e9f2f0);--soft:light-dark(#4c6467,#a5bcbc);--line:light-dark(#cfdcdb,#2b4648);--panel:light-dark(#eaf3f1,#143033);--bad:light-dark(#c23a1c,#ff9379);--ok:light-dark(#0d6f73,#7fd6d2)}
@@ -27,10 +27,17 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .ctl input{flex:1 1 200px;height:44px;accent-color:#ff8a6b}
 #say{min-height:3.2em;margin:8px 0 4px}
 .scope .hint{color:#c4dedd}
+.go,.opts button{min-height:44px;padding:8px 18px;border:0;border-radius:6px;background:#ffd36b;color:#2b1d00;font-weight:700}
+.top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:14px}.top a{color:#f2fbf9}
+#game{background:#07363a;border-radius:10px;padding:16px;margin:16px 0}#game p{margin:0 0 10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{background:#f2fbf9;color:#0b474c}
+[hidden]{display:none!important}
 </style>
 <section class="band scope"><div class="in">
 <h1>What went wrong inside the chip?</h1>
 <p class="hint">Pick a broken chip. White is the correct chip, orange is the broken one. Both get the same job: send 0x53, send 0x0F, then start 0xA5 and press reset in the middle.</p>
+<div class="top"><button class="go" id="go" type="button">Play: guess the bug</button><a href="https://github.com/projectswyaneth/chipdebug-agent">See the code on GitHub</a></div>
+<div id="game" hidden aria-live="polite"></div>
 <div class="pick" id="pick" role="group" aria-label="Broken chips"></div>
 <div class="screen"><svg id="wave" role="img" aria-label="Wave of the correct chip and the broken chip"></svg>
 <div class="ctl"><button id="play" type="button">Play</button><input id="time" type="range" min="0" max="699" value="699" aria-label="Time"></div>
@@ -41,6 +48,8 @@ button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px soli
 .case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px}
 @media(max-width:760px){.case{grid-template-columns:minmax(0,1fr)}}
 .verdict{background:var(--panel);border-radius:10px;padding:18px 20px;margin-bottom:28px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.who span{display:block}.who strong{display:block}
 .verdict b{font-size:20px;line-height:1.3;display:block}.verdict p{margin:6px 0 0}
 .t{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 10px;padding:7px 0;border-top:1px solid var(--line)}
 .t span:first-child{font-weight:600}.no{color:var(--bad)}.yes{color:var(--ok)}.t small{grid-column:2;color:var(--soft);font-size:14px}
@@ -51,12 +60,12 @@ ul{margin:0;padding-left:20px}li{margin:5px 0}
 .diff pre{margin:0;font-family:"JetBrains Mono",Consolas,monospace}
 </style>
 <section class="band"><div class="in">
-<div class="verdict" id="verdict"></div>
+<div class="verdict secret" id="verdict"></div>
 <div class="case">
 <div><h2>1. The tests</h2><div id="tests"></div></div>
 <div><h2>2. The measured facts</h2><ul id="facts"></ul>
-<h2 style="margin-top:32px">3. What the ML models think</h2><div id="ml"></div>
-<h2 style="margin-top:32px">4. The real mistake in Verilog</h2><p>The ML + RAG answer above did not use this part. It is here so that you can check the answer.</p><div id="diff"></div></div>
+<div class="secret"><h2 style="margin-top:32px">3. What the ML models think</h2><div id="ml"></div>
+<h2 style="margin-top:32px">4. The real mistake in Verilog</h2><p>The ML + RAG answer above did not use this part. It is here so that you can check the answer.</p><div id="diff"></div></div></div>
 </div></div></section>
 
 <style>
@@ -109,10 +118,28 @@ function draw(){
   const e=b.wave.err.filter(q=>q[1]&&q[0]<=T).length;
   $('say').textContent=`Clock ${T}. Broken chip is ${TX[at(b.wave.txs,T)]}. Bytes received: correct chip ${got(D.good,T)}. Broken chip ${b.wave.got.filter(q=>q[0]<=T).length>12?'more than 12 bytes':got(b.wave,T)}${e?`, with ${e} error signal${e>1?'s':''}`:''}.`;
 }
+const names={ml_rag:'ML + RAG',llm:'LLM only',llm_rag:'LLM + RAG',agent:'Full AI agent'};
+const methods=b=>Object.entries(b.answers).map(([m,a])=>`<div><strong>${names[m]}</strong><span class="${a===b.label?'yes':'no'}">${a===b.label?'Right':'Wrong'}: ${esc(nice(a))}</span></div>`).join('');
+const secret=h=>document.querySelectorAll('.secret').forEach(e=>e.hidden=h);
+const mix=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+let deck=[],you=0,ai=0,n=0;
+function ask(){
+  if(!deck.length)deck=mix(D.bugs.map((b,i)=>i));
+  const i=deck.pop(),b=D.bugs[i],opts=mix([b.label,...mix(D.bugs.map(x=>x.label).filter(l=>l!==b.label)).slice(0,3)]);
+  show(i);secret(true);$('pick').hidden=true;$('go').textContent='Stop the game';
+  $('game').hidden=false;
+  $('game').innerHTML=`<p><strong>Mystery chip.</strong> Compare the orange wave with the white one, read the tests and facts below, then choose. What is broken?</p><div class="opts">${opts.map((o,k)=>`<button type="button" id="o${k}">${esc(nice(o))}</button>`).join('')}</div>`;
+  opts.forEach((o,k)=>$('o'+k).onclick=()=>{
+    const ok=o===b.label,a=b.answers.agent;n++;you+=ok;ai+=a===b.label;secret(false);
+    $('game').innerHTML=`<p><strong>${ok?'Right!':'Not this time.'}</strong> The bug is: ${esc(b.cause)}.</p><p>${a?`The AI agent said “${esc(nice(a))}”, which is ${a===b.label?'right':'wrong'}. Score after ${n} chip${n>1?'s':''}: you ${you}, AI agent ${ai}.`:`Score: ${you} of ${n}.`}</p><div class="opts"><button type="button" id="next">Next mystery chip</button></div>`;
+    $('next').onclick=ask;$('next').focus();
+  });
+}
+$('go').onclick=()=>{if($('game').hidden)return ask();$('game').hidden=true;$('pick').hidden=false;secret(false);you=ai=n=0;deck=[];$('go').textContent='Play: guess the bug'};
 function show(i){
   cur=i;const b=D.bugs[i],ok=b.said===b.label;
   document.querySelectorAll('#pick button').forEach((q,k)=>q.setAttribute('aria-pressed',k===i));
-  $('verdict').innerHTML=`<span class="${ok?'yes':'no'}" style="font-weight:600">${ok?'The AI was right':'The AI was wrong'}</span><b>AI answer (ML + RAG): ${esc(b.answer)}</b><p>Look in <code>${esc(b.said_module)}</code>. ${esc(b.next.replace(/\?$/,''))}${b.next.endsWith('?')?'?':'.'}</p>${ok?'':`<p>Real bug: ${esc(b.cause)}.</p>`}`;
+  $('verdict').innerHTML=`<span class="${ok?'yes':'no'}" style="font-weight:600">${ok?'The AI was right':'The AI was wrong'}</span><b>AI answer (ML + RAG): ${esc(b.answer)}</b><p>Look in <code>${esc(b.said_module)}</code>. ${esc(b.next.replace(/\?$/,''))}${b.next.endsWith('?')?'?':'.'}</p>${ok?'':`<p>Real bug: ${esc(b.cause)}.</p>`}<div class="who">${methods(b)}</div>`;
   $('tests').innerHTML=b.tests.map(t=>`<div class="t"><span class="${t.ok?'yes':'no'}">${t.ok?'Pass':'Fail'}</span><span>${esc(t.name)}</span>${t.ok?'':`<small>${esc(t.msg)}</small>`}</div>`).join('');
   $('facts').innerHTML=b.facts.map(f=>`<li>${esc(f)}</li>`).join('');
   $('ml').innerHTML=b.top3.map(p=>`<div class="bar"><div><span>${esc(nice(p.class))}</span><span>${(100*p.p).toFixed(p.p<.01?1:0)}%</span></div><i style="width:${100*p.p}%"></i></div>`).join('')+`<p>${Object.entries(b.models).map(([m,c])=>`${esc(m)} says “${esc(nice(c))}”`).join('. ')}. The first note RAG found: “${esc(nice(b.note))}”.</p>`;
@@ -127,7 +154,6 @@ $('play').onclick=()=>{if(timer)return stop();if(+$('time').value>=699)$('time')
 const M=D.modes.ml_rag;
 $('nums').innerHTML=[[`${D.bugs.length} of ${D.bugs.length}`,'broken chips caught by the tests'],[`${M.top1} of ${M.n}`,'bugs named correctly by ML + RAG'],[`${Math.round(100*D.ml.ens)}%`,'right on bug versions the models never saw']].map(([a,b])=>`<div><strong>${a}</strong>${b}</div>`).join('');
 $('models').innerHTML=D.ml.rows.map(r=>`<div class="m ${D.ml.best.includes(r.model)?'top':''}"><span>${esc(r.model)}</span><i style="width:${100*r.macro_f1}%"></i><span>${r.macro_f1.toFixed(2)}</span></div>`).join('');
-const names={ml_rag:'ML + RAG',llm:'LLM only',llm_rag:'LLM + RAG',agent:'Full AI agent'};
 $('modes').innerHTML=Object.entries(D.modes).map(([k,m])=>`<tr><td>${names[k]}${m&&m.llm?` (${esc(m.llm)})`:''}</td>${m?`<td>${m.top1} of ${m.n}</td><td>${m.module} of ${m.n}</td>`:'<td colspan="2">Not run yet. Needs Ollama on your laptop.</td>'}</tr>`).join('');
 const ro=new ResizeObserver(draw);ro.observe($('wave'));
 show(2);

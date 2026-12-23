@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "agent"), str(ROOT / "bugs")]
 import vcd  # noqa: E402
-from triage import triage  # noqa: E402
+from triage import MODES, triage  # noqa: E402
 
 ORDER = ["test_single_byte", "test_all_bytes", "test_back_to_back", "test_start_stop_bits", "test_bit_timing",
          "test_reset_mid_frame", "test_bad_stop_bit", "test_busy_flag", "test_rx_external", "test_rx_tolerance"]
@@ -64,15 +64,18 @@ def main():
             facts=rep["observations"], top3=t["ml_top3"], models=t["models"],
             note=t["notes"][0].split("#")[1], answer=r["answer"]["most_likely_cause"],
             said=r["answer"]["bug_class"], said_module=r["answer"]["suspect_module"], next=r["answer"]["next_check"],
+            answers={m: c["predicted"] for m in MODES if m in ev for c in ev[m]["cases"] if c["design"] == alias[d]},
             wave=wave(ROOT / "bugs" / d), diff=changed(ROOT / "bugs" / d)))
     data = dict(good=wave(ROOT / "rtl"), bugs=bugs,
                 ml=dict(rows=ml["comparison"], best=ml["best3"], ens=ml["nested"]["Ensemble"]["accuracy"],
                         variants=ml["variants"]),
                 modes={m: ({k: ev[m][k] for k in ("top1", "module", "n", "llm", "mean_seconds")} if m in ev else None)
-                       for m in ("ml_rag", "llm", "llm_rag", "agent")})
-    page = (ROOT / "scripts/viewer_template.html").read_text()
+                       for m in MODES})
+    page = (ROOT / "scripts/viewer_template.html").read_text(encoding="utf-8")
     text = json.dumps(data, separators=(",", ":")).replace("</", "<\\/")
-    (ROOT / "results_viewer.html").write_text(page.replace("/*DATA*/null", text), encoding="utf-8")
+    page = page.replace("/*DATA*/null", text)
+    (ROOT / "results_viewer.html").write_text(page, encoding="utf-8")
+    (ROOT / "docs/index.html").write_text(page, encoding="utf-8")      # the live demo (GitHub Pages)
     print("Made results_viewer.html. Double-click it to open it in your browser.")
 
 

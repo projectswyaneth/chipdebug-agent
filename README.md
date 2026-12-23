@@ -3,7 +3,11 @@
 **Finds bugs in a Verilog chip design by reading failing test logs and waveforms.**
 It joins Verilog, Python/cocotb verification, machine learning, RAG and LLM agents in one flow.
 
-![UART frame](docs/uart_frame.png)
+### [Play the live demo: can you find the bug before the AI?](https://projectswyaneth.github.io/chipdebug-agent/)
+
+[![Demo: the correct chip (white) and a broken chip (orange)](docs/demo.gif)](https://projectswyaneth.github.io/chipdebug-agent/)
+
+White is the correct chip, orange is a broken one. The demo shows saved results from real simulations.
 
 ## The problem
 When a chip test fails, an engineer reads long logs and waveforms to find out why. This project does a small version of that "debug triage": it takes a failing design and answers *which bug, which file, which signal, and what is the evidence*.
@@ -35,6 +39,8 @@ flowchart LR
 | `docs/` | Charts used on this page |
 
 ## Results
+
+![UART frame](docs/uart_frame.png)
 
 **Verification.** The correct design passes 10/10 tests and is lint clean. All 12 buggy designs are caught. Synthesis with Yosys gives 333 generic cells, 74 of them flip-flops.
 
@@ -68,8 +74,8 @@ LLM: `qwen3:4b-instruct`, run locally with Ollama on a laptop.
 - **Neural search was not better than word search.** The right note was in the first 3 results for 8/12 bugs with `nomic-embed-text`, and 11/12 with TF-IDF. The notes and the reports share exact signal names, which suits word search.
 - With only 12 bugs, a difference of 1 or 2 bugs can be luck.
 
-## See the results
-Double-click `results_viewer.html`. It opens in any browser, with no installation. Pick a bug to see its wave, its failed tests, the AI answer and the wrong Verilog line. After new runs, make it again with `python scripts/make_viewer.py`.
+## Explore the results
+Open the [live demo](https://projectswyaneth.github.io/chipdebug-agent/), or double-click `results_viewer.html` after you download the project. Pick a bug to see its wave, its failed tests, the answer of every method and the wrong Verilog line, or play **guess the bug** against the AI agent. After new runs, make the page again with `python scripts/make_viewer.py`.
 
 ## Run it (Ubuntu 24.04 or WSL)
 
